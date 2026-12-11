@@ -1,0 +1,3 @@
+<?php require 'config.php'; require_login(); $p=[]; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){ check_csrf(); $p=$_POST; $image=null; try { $data=project_input(); $image=upload_image(); $s=$pdo->prepare('INSERT INTO projects (user_id,title,description,category,technologies,team_members,github_url,image) VALUES (?,?,?,?,?,?,?,?)'); $s->execute(array_merge([$_SESSION['user_id']],array_values($data),[$image])); go('dashboard.php?status=added'); } catch(RuntimeException $ex) { remove_image($image); $error=$ex instanceof PDOException?'Unable to save the project.':$ex->getMessage(); } }
+$page_title='Add a project'; $submit_label='Publish project'; require 'header.php'; require 'project_form.php'; require 'footer.php';

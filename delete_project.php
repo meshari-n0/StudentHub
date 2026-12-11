@@ -1,0 +1,1 @@
+<?php require 'config.php'; require_login(); if($_SERVER['REQUEST_METHOD']!=='POST'){ http_response_code(405); exit; } check_csrf(); $id=(int)($_POST['id']??0); $p=owned_project($pdo,$id); $s=$pdo->prepare('DELETE FROM projects WHERE id=? AND user_id=?'); $s->execute([$id,$_SESSION['user_id']]); remove_image($p['image']); go('dashboard.php?status=deleted');
